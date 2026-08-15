@@ -13,9 +13,8 @@ query-pushdown at all) genuinely generalizes to a structurally
 different document store, not incidental to MongoDB's own driver/
 collection model.
 
-Source: <https://github.com/joetjen/scry_engine_couchdb>. Specs live in
-the separate [`scry`](https://github.com/joetjen/scry) repository; the
-behaviour this implements lives in
+Source: <https://github.com/joetjen/scry_engine_couchdb>. The behaviour
+this implements lives in
 [`scry_core`](https://github.com/joetjen/scry_core).
 
 ## Usage
@@ -41,8 +40,8 @@ docker run -d --name scry-couchdb -p 5984:5984 -e COUCHDB_USER=admin -e COUCHDB_
 
 ## No dedicated driver -- confirmed, not assumed
 
-`couchdb_connector` (impl_spec.md's own roadmap driver) is confirmed
-stale: last Hex release January 2017, its own README states it's in
+`couchdb_connector` is confirmed stale: last Hex release January 2017,
+its own README states it's in
 "maintenance mode," no commits since 2018. `icouch`, the one
 alternative found, is equally stale (last release 2019). Neither
 exposes `_all_dbs`/`_all_docs` cleanly either way. CouchDB's own wire

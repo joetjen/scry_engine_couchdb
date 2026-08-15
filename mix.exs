@@ -43,7 +43,7 @@ defmodule Scry.Engine.CouchDB.MixProject do
       # `Scry.Core.EngineBehaviour` and returns `Scry.Core.Query.t()`-
       # shaped data, so it's the real dependency, not test-only. Switch
       # to a `~> x.y` Hex requirement once scry_core is actually
-      # published (impl_spec.md's own dependency-versions convention).
+      # published.
       {:scry_core, path: "../scry_core"},
 
       # === PARITY TESTING ===
@@ -51,16 +51,15 @@ defmodule Scry.Engine.CouchDB.MixProject do
       # test-only, since AGENTS.md's "Parity between multiple
       # implementations" rule applies directly here: the reference
       # executor and this real adapter are two implementations of the
-      # identical DEEP/PARENT/SIBLINGS/ANCESTORS semantics (lang_spec.md
-      # §8.3), the same posture already established for `scry_graph`/
+      # identical DEEP/PARENT/SIBLINGS/ANCESTORS semantics, the same
+      # posture already established for `scry_graph`/
       # `scry_engine_neo4j` and `scry_document`/`scry_engine_mongodb_driver`.
       {:scry_document, path: "../scry_document", only: :test},
 
       # === HTTP CLIENT, NOT A DEDICATED COUCHDB DRIVER ===
-      # `couchdb_connector` (impl_spec.md's own roadmap driver) is
-      # confirmed stale -- last Hex release January 2017, its own
-      # README states it's in "maintenance mode", no commits since
-      # 2018. The one alternative found, `icouch`, is equally stale
+      # `couchdb_connector` is confirmed stale -- last Hex release
+      # January 2017, its own README states it's in "maintenance mode",
+      # no commits since 2018. The one alternative found, `icouch`, is equally stale
       # (last release 2019). Neither exposes `_all_dbs`/`_all_docs`
       # cleanly either way. CouchDB's own wire protocol is plain,
       # stateless JSON-over-HTTP -- the identical "no dedicated client

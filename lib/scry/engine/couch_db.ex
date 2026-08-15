@@ -14,8 +14,8 @@ defmodule Scry.Engine.CouchDB do
 
   ## No dedicated driver -- confirmed, not assumed
 
-  `couchdb_connector` (impl_spec.md's own roadmap driver) is confirmed
-  stale: last Hex release January 2017, its own README states it's in
+  `couchdb_connector` is confirmed stale: last Hex release January
+  2017, its own README states it's in
   "maintenance mode," no commits since 2018. `icouch`, the one
   alternative found, is equally stale (last release 2019). Neither
   exposes `_all_dbs`/`_all_docs` cleanly either way. CouchDB's own wire
