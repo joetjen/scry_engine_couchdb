@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Licensed under the Apache License 2.0 (`Apache-2.0`); it was MIT.
+
 ### Added
 
 - Initial release: `Scry.Engine.CouchDB` -- a real `Scry.Core.EngineBehaviour` implementation over CouchDB, via `req` rather than a dedicated client. Replaces `scry_document`'s own in-memory reference implementation (`Scry.Document.Executor`) with genuine database-backed `DEEP`/`PARENT`/`SIBLINGS`/`ANCESTORS` execution against a *second* real document store, after `scry_engine_mongodb_driver` -- confirming the design that landing found (database-per-tree-key, no query-pushdown at all) genuinely generalizes to a structurally different document store.
