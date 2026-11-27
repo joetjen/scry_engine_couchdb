@@ -21,3 +21,6 @@ scry_engine_couchdb-*.tar
 
 # Temporary files, for example, from tests.
 /tmp/
+
+# Libraries do not check in their lock file.
+/mix.lock
